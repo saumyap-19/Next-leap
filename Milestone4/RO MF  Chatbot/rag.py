@@ -1,9 +1,9 @@
-"""Ro: facts-only mutual fund FAQ assistant (RAG). Shared RAG engine (imported by streamlit_app.py).
+"""Ro: facts-only mutual fund FAQ assistant (RAG). Shared RAG engine (imported by server.py).
 Built from Ro_RAG_notebook.ipynb. On start-up it downloads the official pages and builds the index (~5 min)."""
 import os
 API_KEY = os.environ.get('GEMINI_API_KEY')  # set in Space Settings -> Secrets
 if not API_KEY:
-    raise RuntimeError('Add GEMINI_API_KEY in Streamlit: App settings -> Secrets')
+    raise RuntimeError('GEMINI_API_KEY is missing: add it in Render -> Environment')
 
 from google import genai
 from google.genai import types
@@ -85,8 +85,14 @@ def fetch_text(url):
     text = re.sub(r'\n\s*\n+', '\n', text)
     return text.strip()
 
+# Fast start: if a pre-built index (made in Colab) sits next to this file, load it instead of re-reading every page
+import json as _json, numpy as _np
+_HERE = os.path.dirname(os.path.abspath(__file__))
+PREBUILT = all(os.path.exists(os.path.join(_HERE, f)) for f in ('ro_index.npy', 'ro_chunks.json'))
+print('Pre-built index found' if PREBUILT else 'No pre-built index: reading the pages')
+
 DOCS = []
-for s in SOURCES:
+for s in ([] if PREBUILT else SOURCES):
     try:
         t = fetch_text(s['url'])
         DOCS.append({**s, 'text': t})
@@ -110,7 +116,9 @@ for d in DOCS:
         if len(piece.strip()) > 80:
             CHUNKS.append({'id': d['id'], 'amc': d['amc'], 'topic': d['topic'], 'publisher': d['publisher'],
                            'url': d['url'], 'text': piece})
-print(len(CHUNKS), 'chunks made')
+if PREBUILT:
+    CHUNKS = _json.load(open(os.path.join(_HERE, 'ro_chunks.json'), encoding='utf-8'))
+print(len(CHUNKS), 'chunks ready')
 
 import numpy as np
 
@@ -137,15 +145,19 @@ def embed(texts, task, size=20, pause=12):
     v = np.array(vecs, dtype='float32')
     return v / np.linalg.norm(v, axis=1, keepdims=True)
 
-try:
-    INDEX = embed([c['text'] for c in CHUNKS], 'RETRIEVAL_DOCUMENT')  # ~4-5 min on the free tier
+if PREBUILT:
+    INDEX = _np.load(os.path.join(_HERE, 'ro_index.npy'))
     MODE = 'embeddings'
-except Exception as e:
-    print('Embeddings unavailable, using keyword search instead:', type(e).__name__, str(e)[:120])
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    TFIDF = TfidfVectorizer(ngram_range=(1, 2), stop_words='english').fit([c['text'] for c in CHUNKS])
-    INDEX = TFIDF.transform([c['text'] for c in CHUNKS])
-    MODE = 'keywords'
+else:
+    try:
+        INDEX = embed([c['text'] for c in CHUNKS], 'RETRIEVAL_DOCUMENT')  # ~4-5 min on the free tier
+        MODE = 'embeddings'
+    except Exception as e:
+        print('Embeddings unavailable, using keyword search instead:', type(e).__name__, str(e)[:120])
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        TFIDF = TfidfVectorizer(ngram_range=(1, 2), stop_words='english').fit([c['text'] for c in CHUNKS])
+        INDEX = TFIDF.transform([c['text'] for c in CHUNKS])
+        MODE = 'keywords'
 print('Index built with', MODE, '·', len(CHUNKS), 'chunks')
 
 EDU_LINK = 'https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf'
@@ -186,8 +198,6 @@ def guardrail(q):
                 f'To learn how to compare funds yourself, see AMFI’s investor guide.\nLearn more: {EDU_LINK}')
     return None
 
-for t in ['My PAN is ABCDE1234F', 'Should I buy Gold BeES?', 'What returns did HDFC Flexi Cap give?', 'Exit load of HDFC Flexi Cap?']:
-    print(f'{t!r:45} ->', 'REFUSE' if guardrail(t) else 'answer')
 
 TOP_K = 6
 
@@ -208,8 +218,6 @@ def retrieve(q, amc=None):
             break
     return picked
 
-for c in retrieve('exit load of Nippon India Flexi Cap Fund', 'nippon'):
-    print(round(c['score'], 3), c['id'], c['topic'], '|', c['text'][:90].replace('\n', ' '))
 
 SYSTEM_PROMPT = '''You are Ro, a facts-only mutual fund assistant inside an investing app.
 Rules:

@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ro – mutual fund facts assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+html,body{overflow:hidden}
+a{color:#2F3CB8}a:hover{color:#1F2A8F}
+button{font-family:inherit}
+input::placeholder{color:#7A818C}
+.noscroll{scrollbar-width:none;-ms-overflow-style:none}
+.noscroll::-webkit-scrollbar{display:none}
+
+body{background:#DDE1E8;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px 0;box-sizing:border-box}
+html,body{overflow:auto}
+#app>div{border-radius:36px;box-shadow:0 20px 60px rgba(20,24,31,0.25)}
+.legal{max-width:390px;font-size:12px;line-height:1.5;color:#3B424D;text-align:center;padding:0 16px}
+@media (max-width:500px){
+  body{padding:0;background:#F5F7FB;justify-content:flex-start}
+  #app>div{width:100vw !important;height:100dvh !important;border-radius:0;box-shadow:none}
+  .legal{padding:12px 16px 20px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="legal"><b>Concept for Groww.</b> Unofficial student project (NextLeap PM course). Not affiliated with or endorsed by Groww. Facts-only, no investment advice. Answers come from official AMC, SEBI and AMFI pages.</div>
+<template id="tpl"><div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F7FB; font-family: Inter, system-ui, sans-serif; color: #14181F; box-sizing: border-box">
+
+<sc-if value="{{isHost}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #FFFFFF">
+  <div style="padding: 16px 20px 10px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <button onClick="{{goProfile}}" aria-label="Profile" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: #E3F7F0; color: #00704F; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></button>
+        <div style="display: flex; flex-direction: column">
+          <span style="font-size: 17px; font-weight: 800; color: #14181F">Groww <span style="font-weight: 500; color: #5A6270; font-size: 13px">(concept)</span></span>
+          <span style="font-size: 12px; color: #5A6270">Mutual funds</span>
+        </div>
+      </div>
+      <button onClick="{{goNotifs}}" aria-label="Notifications" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: #F5F7FB; color: #3B424D; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>
+    </div>
+    <button onClick="{{goExplore}}" style="height: 46px; border-radius: 23px; background: #F5F7FB; border: 1px solid #E4E7EE; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #7A818C; font-size: 14px; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search</button>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <div style="border: 1px solid #E4E7EE; border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 700; color: #5A6270">NIFTY 50</span>
+        <span style="font-size: 14px; font-weight: 700; color: #14181F">24,850.20 <span style="font-size: 12px; color: #00704F">▲ 0.42%</span></span>
+      </div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 700; color: #5A6270">SENSEX</span>
+        <span style="font-size: 14px; font-weight: 700; color: #14181F">81,560.75 <span style="font-size: 12px; color: #00704F">▲ 0.38%</span></span>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: flex-end; margin-top: -6px"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #7A4300; background: #FFF4E0; border-radius: 6px; padding: 2px 6px">SAMPLE DATA</span></div>
+  </div>
+
+  <div class="noscroll" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 26px; padding: 6px 0 110px">
+    <div style="margin: 0 20px; border-radius: 20px; background: #4353E8; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: #C9CEFF">NEW TO MUTUAL FUNDS?</div>
+      <div style="font-size: 20px; font-weight: 800; line-height: 1.25">Start your first SIP in a few taps</div>
+      <button onClick="{{goSips}}" style="align-self: flex-start; margin-top: 4px; min-height: 40px; padding: 0 18px; border-radius: 20px; border: 0; background: #00B386; color: #0B1F18; font-size: 14px; font-weight: 700; cursor: pointer">Explore funds</button>
+    </div>
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Collections</div></div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="width: 56px; height: 56px; border-radius: 18px; background: #E3F7F0; color: #00704F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></div>
+          <div style="font-size: 12px; font-weight: 600; color: #3B424D; text-align: center">Large Cap</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="width: 56px; height: 56px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></div>
+          <div style="font-size: 12px; font-weight: 600; color: #3B424D; text-align: center">Flexi Cap</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="width: 56px; height: 56px; border-radius: 18px; background: #FFF4E0; color: #7A4300; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h12l2 6H4z"></path><path d="M9 8h6l2 6H7z"></path></svg></div>
+          <div style="font-size: 12px; font-weight: 600; color: #3B424D; text-align: center">Gold</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+          <div style="width: 56px; height: 56px; border-radius: 18px; background: #E3F7F0; color: #00704F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+          <div style="font-size: 12px; font-weight: 600; color: #3B424D; text-align: center">Retirement</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Sectors trending today</div><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #7A4300; background: #FFF4E0; border-radius: 6px; padding: 2px 6px">SAMPLE DATA</span></div>
+      <div class="noscroll" style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -20px; padding: 0 20px">
+        <div style="flex: none; min-width: 112px; border: 1px solid #E4E7EE; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF">
+          <div style="font-size: 13px; font-weight: 600; color: #3B424D">Banking</div>
+          <div style="font-size: 15px; font-weight: 800; color: #00704F">▲ 1.20%</div>
+        </div>
+        <div style="flex: none; min-width: 112px; border: 1px solid #E4E7EE; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF">
+          <div style="font-size: 13px; font-weight: 600; color: #3B424D">Pharma</div>
+          <div style="font-size: 15px; font-weight: 800; color: #00704F">▲ 0.90%</div>
+        </div>
+        <div style="flex: none; min-width: 112px; border: 1px solid #E4E7EE; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF">
+          <div style="font-size: 13px; font-weight: 600; color: #3B424D">IT</div>
+          <div style="font-size: 15px; font-weight: 800; color: #B3261E">▼ 0.60%</div>
+        </div>
+        <div style="flex: none; min-width: 112px; border: 1px solid #E4E7EE; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF">
+          <div style="font-size: 13px; font-weight: 600; color: #3B424D">Auto</div>
+          <div style="font-size: 15px; font-weight: 800; color: #00704F">▲ 0.40%</div>
+        </div>
+        <div style="flex: none; min-width: 112px; border: 1px solid #E4E7EE; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; background: #FFFFFF">
+          <div style="font-size: 13px; font-weight: 600; color: #3B424D">FMCG</div>
+          <div style="font-size: 15px; font-weight: 800; color: #B3261E">▼ 0.20%</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Popular funds among users</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Equity · Large Cap · Very High risk</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Flexi Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Equity · Flexi Cap</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India ETF Gold BeES</div>
+          <div style="font-size: 12px; color: #5A6270">Commodity · Gold ETF</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Liquid Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Debt · Liquid</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isSips}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #F5F7FB">
+  <div style="display: flex; align-items: center; padding: 14px 16px 10px; background: #FFFFFF; border-bottom: 1px solid #E4E7EE">
+    <button onClick="{{goHostHome}}" aria-label="Back" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.55); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); box-shadow: 0 4px 14px rgba(20,24,31,0.12), inset 0 1px 0 rgba(255,255,255,0.9); color: #14181F; display: flex; align-items: center; justify-content: center; padding: 0 2px 0 0; cursor: pointer"><svg aria-hidden="true" width="11" height="19" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"></path></svg></button>
+    <div style="flex: 1; text-align: center; font-size: 16px; font-weight: 700; padding-right: 44px">Start a SIP</div>
+  </div>
+
+  <div class="noscroll" style="flex: 1; overflow-y: auto; padding: 16px 0 110px; display: flex; flex-direction: column; gap: 20px">
+    <div style="padding: 0 20px; font-size: 14px; color: #5A6270; line-height: 1.45">Funds that accept SIPs. Pick one to see details and set up a monthly SIP.</div>
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Equity</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Large Cap · Min. investment ₹100</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Large Cap · Min. SIP ₹100</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Flexi Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Flexi Cap · Min. investment ₹500</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Flexi Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Flexi Cap</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Retirement</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Retirement Fund – Wealth Creation</div>
+          <div style="font-size: 12px; color: #5A6270">5-year lock-in · Min. investment ₹500</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Retirement Savings Fund – Equity Plan</div>
+          <div style="font-size: 12px; color: #5A6270">5-year lock-in</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Debt</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Liquid Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Liquid · Min. investment ₹1,000</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Liquid Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Liquid</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isExplore}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #FFFFFF">
+  <div style="padding: 18px 20px 12px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF">
+    <div style="font-size: 22px; font-weight: 800">Explore</div>
+    <button onClick="{{goNotifs}}" aria-label="Notifications" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: #F5F7FB; color: #3B424D; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>
+  </div>
+
+  <div style="padding: 0 20px 12px"><div style="height: 46px; border-radius: 23px; background: #F5F7FB; border: 1px solid #E4E7EE; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #7A818C; font-size: 14px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search</div></div>
+  <div class="noscroll" style="flex: 1; overflow-y: auto; padding: 4px 0 110px; display: flex; flex-direction: column; gap: 24px">
+    <div class="noscroll" style="flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
+      <span style="flex: none; padding: 9px 16px; border-radius: 20px; background: #4353E8; color: #FFFFFF; font-size: 13px; font-weight: 600">All</span>
+      <span style="flex: none; padding: 9px 16px; border-radius: 20px; border: 1px solid #D3D7DD; font-size: 13px; font-weight: 600; color: #3B424D">Equity</span>
+      <span style="flex: none; padding: 9px 16px; border-radius: 20px; border: 1px solid #D3D7DD; font-size: 13px; font-weight: 600; color: #3B424D">Debt</span>
+      <span style="flex: none; padding: 9px 16px; border-radius: 20px; border: 1px solid #D3D7DD; font-size: 13px; font-weight: 600; color: #3B424D">Gold</span>
+      <span style="flex: none; padding: 9px 16px; border-radius: 20px; border: 1px solid #D3D7DD; font-size: 13px; font-weight: 600; color: #3B424D">Retirement</span>
+    </div>
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Fund houses</div></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="border: 1px solid #E4E7EE; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; font-weight: 700">Nippon India MF</div><div style="font-size: 12px; color: #5A6270">5 funds here</div></div>
+        <div style="border: 1px solid #E4E7EE; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><div style="font-size: 14px; font-weight: 700">HDFC MF</div><div style="font-size: 12px; color: #5A6270">5 funds here</div></div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">All funds</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Equity · Large Cap</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Flexi Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Equity · Flexi Cap</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India ETF Gold BeES</div>
+          <div style="font-size: 12px; color: #5A6270">Commodity · Gold ETF</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Equity · Large Cap</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Gold ETF</div>
+          <div style="font-size: 12px; color: #5A6270">Commodity · Gold ETF</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Retirement Savings Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Retirement · 5-year lock-in</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isPortfolio}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #F5F7FB">
+  <div style="padding: 18px 20px 12px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF">
+    <div style="font-size: 22px; font-weight: 800">Portfolio</div>
+    <button onClick="{{goNotifs}}" aria-label="Notifications" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: #F5F7FB; color: #3B424D; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>
+  </div>
+
+  <div class="noscroll" style="flex: 1; overflow-y: auto; padding: 4px 0 110px; display: flex; flex-direction: column; gap: 22px">
+    <div style="margin: 0 20px; border-radius: 20px; background: #14181F; color: #FFFFFF; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #C5CAD2">Current value</span><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #7A4300; background: #FFF4E0; border-radius: 6px; padding: 2px 6px">SAMPLE DATA</span></div>
+      <div style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em">₹1,25,400</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-top: 1px solid #2E343D; padding-top: 14px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #C5CAD2">Invested</span><span style="font-size: 16px; font-weight: 700">₹1,10,000</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #C5CAD2">Total gain</span><span style="font-size: 16px; font-weight: 700; color: #5FE3B8">▲ ₹15,400</span></div>
+      </div>
+    </div>
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Holdings</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Invested ₹50,000</div>
+        </div>
+        <div style="text-align: right; font-size: 13px; font-weight: 700; color: #14181F; white-space: nowrap">₹56,900</div>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Flexi Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">Invested ₹40,000</div>
+        </div>
+        <div style="text-align: right; font-size: 13px; font-weight: 700; color: #14181F; white-space: nowrap">₹45,300</div>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India ETF Gold BeES</div>
+          <div style="font-size: 12px; color: #5A6270">Invested ₹20,000</div>
+        </div>
+        <div style="text-align: right; font-size: 13px; font-weight: 700; color: #14181F; white-space: nowrap">₹23,200</div>
+      </div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Active SIPs</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #5A6270; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">NI</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">Nippon India Large Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">₹2,000 / month · next on 5th</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #2F3CB8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">H</div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <div style="font-size: 14px; font-weight: 600; color: #14181F">HDFC Flexi Cap Fund</div>
+          <div style="font-size: 12px; color: #5A6270">₹1,500 / month · next on 12th</div>
+        </div>
+        <svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #F5F7FB">
+  <div style="padding: 18px 20px 12px; display: flex; align-items: center; justify-content: space-between; background: #FFFFFF">
+    <div style="font-size: 22px; font-weight: 800">Profile</div>
+    <button onClick="{{goNotifs}}" aria-label="Notifications" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: #F5F7FB; color: #3B424D; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>
+  </div>
+
+  <div class="noscroll" style="flex: 1; overflow-y: auto; padding: 4px 0 110px; display: flex; flex-direction: column; gap: 22px">
+    <div style="margin: 0 20px; display: flex; align-items: center; gap: 14px">
+      <div style="width: 56px; height: 56px; border-radius: 28px; background: #E3F7F0; color: #00704F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 800">Demo investor</span><span style="font-size: 12px; font-weight: 700; color: #00704F">KYC verified</span></div>
+      <div style="margin-left: auto"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #7A4300; background: #FFF4E0; border-radius: 6px; padding: 2px 6px">SAMPLE DATA</span></div>
+    </div>
+    <div style="margin: 0 20px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E4E7EE; padding: 18px; display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #5A6270">Balance</span><span style="font-size: 24px; font-weight: 800">₹2,500</span></div>
+      <span style="min-height: 40px; padding: 0 16px; border-radius: 20px; background: #4353E8; color: #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 700">Add money</span>
+    </div>
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Payments</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"></path></svg></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">Bank account</span><span style="font-size: 13px; color: #5A6270">•••• 4321</span><svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+        </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 12h4M15 10l2 2-2 2"></path></svg></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">UPI ID</span><span style="font-size: 13px; color: #5A6270">demo@upi</span><svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><div style="font-size: 17px; font-weight: 700">Account</div></div>
+      <div style="border: 1px solid #E4E7EE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">Reports & statements</span><svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+        </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">KYC & nominee</span><svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+        </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">Settings</span><svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+        </div>
+        <div style="height: 1px; background: #EEF0F3; margin: 0 16px"></div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px">
+          <span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"></path></svg></span>
+          <span style="flex: 1; font-size: 14px; font-weight: 600">Help & support</span><svg aria-hidden="true" width="8" height="14" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{isNotifs}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; background: #F5F7FB">
+  <div style="display: flex; align-items: center; padding: 14px 16px 10px; background: #FFFFFF; border-bottom: 1px solid #E4E7EE">
+    <button onClick="{{goHostHome}}" aria-label="Back" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.55); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); box-shadow: 0 4px 14px rgba(20,24,31,0.12), inset 0 1px 0 rgba(255,255,255,0.9); color: #14181F; display: flex; align-items: center; justify-content: center; padding: 0 2px 0 0; cursor: pointer"><svg aria-hidden="true" width="11" height="19" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"></path></svg></button>
+    <div style="flex: 1; text-align: center; font-size: 16px; font-weight: 700; padding-right: 44px">Notifications</div>
+  </div>
+
+  <div class="noscroll" style="flex: 1; overflow-y: auto; padding: 16px 16px 110px; display: flex; flex-direction: column; gap: 10px">
+    <div><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.04em; color: #7A4300; background: #FFF4E0; border-radius: 6px; padding: 2px 6px">SAMPLE DATA</span></div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px">
+        <span style="flex: none; width: 10px; height: 10px; border-radius: 5px; background: #4353E8; margin-top: 5px"></span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700">Meet Ro</span><span style="font-size: 13px; color: #5A6270; line-height: 1.4">Got a fund question? Tap the Ro button for quick facts from official sources.</span><span style="font-size: 12px; color: #7A818C">Today</span></div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px">
+        <span style="flex: none; width: 10px; height: 10px; border-radius: 5px; background: #4353E8; margin-top: 5px"></span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700">SIP reminder</span><span style="font-size: 13px; color: #5A6270; line-height: 1.4">Your ₹2,000 SIP in Nippon India Large Cap Fund is due on the 5th.</span><span style="font-size: 12px; color: #7A818C">Yesterday</span></div>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px">
+        <span style="flex: none; width: 10px; height: 10px; border-radius: 5px; background: #4353E8; margin-top: 5px"></span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; font-weight: 700">Statement ready</span><span style="font-size: 13px; color: #5A6270; line-height: 1.4">Your monthly account statement has been emailed to you.</span><span style="font-size: 12px; color: #7A818C">2 days ago</span></div>
+      </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{showTabBar}}" hint-placeholder-val="{{ true }}">
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; padding: 10px 8px 16px; border-top: 1px solid #E4E7EE; background: #FFFFFF">
+    <button onClick="{{goHostHome}}" aria-label="Home" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{nav.homeColor}}; cursor: pointer; padding: 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg>
+      <span style="font-size: 11px; font-weight: 600">Home</span>
+    </button>
+    <button onClick="{{goExplore}}" aria-label="Explore" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{nav.exploreColor}}; cursor: pointer; padding: 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="font-size: 11px; font-weight: 600">Explore</span>
+    </button>
+    <button onClick="{{goPortfolio}}" aria-label="Portfolio" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{nav.portfolioColor}}; cursor: pointer; padding: 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"></path><path d="M14 3.3A9 9 0 0 1 20.7 10H14z"></path></svg>
+      <span style="font-size: 11px; font-weight: 600">Portfolio</span>
+    </button>
+    <button onClick="{{goProfile}}" aria-label="Profile" style="flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 4px; color: {{nav.profileColor}}; cursor: pointer; padding: 0">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+      <span style="font-size: 11px; font-weight: 600">Profile</span>
+    </button>
+  </div>
+</sc-if>
+
+<sc-if value="{{showCoach}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; right: 20px; bottom: 182px; width: 236px; background: #14181F; color: #FFFFFF; border-radius: 16px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 8px 24px rgba(20,24,31,0.25)">
+  <div style="font-size: 16px; font-weight: 700">Meet Ro</div>
+  <div style="font-size: 14px; line-height: 1.4; color: #DDE1E7">Got a fund question? Ro has the facts.</div>
+  <div style="display: flex; justify-content: flex-end; margin-top: 4px">
+    <button onClick="{{dismissCoach}}" style="min-height: 40px; padding: 0 16px; border-radius: 20px; border: 0; background: #00B386; color: #0B1F18; font-size: 14px; font-weight: 700; cursor: pointer">Got it</button>
+  </div>
+  <div style="position: absolute; right: 26px; bottom: -7px; width: 14px; height: 14px; background: #14181F; transform: rotate(45deg)"></div>
+</div>
+</sc-if>
+
+<button onClick="{{openRo}}" aria-label="Open Ro, the mutual fund facts assistant" style="position: absolute; right: 20px; bottom: 100px; width: 64px; height: 64px; border-radius: 32px; border: 0; background: #4353E8; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; box-shadow: 0 6px 18px rgba(67,83,232,0.4)">
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+  <span style="font-size: 12px; font-weight: 700">Ro</span>
+</button>
+</sc-if>
+
+<sc-if value="{{isRo}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 8px 16px; background: #FFFFFF">
+    <button onClick="{{goHome}}" aria-label="Back to app" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.55); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); box-shadow: 0 4px 14px rgba(20,24,31,0.12), inset 0 1px 0 rgba(255,255,255,0.9); color: #14181F; display: flex; align-items: center; justify-content: center; padding: 0 2px 0 0; cursor: pointer">
+      <svg aria-hidden="true" width="11" height="19" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"></path></svg>
+    </button>
+  </div>
+
+  <div class="noscroll" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; padding-bottom: 24px">
+
+    <div style="background: #FFFFFF; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 12px; border-radius: 0 0 24px 24px">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.02em">Hey, I'm Ro</h1>
+      <div style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: #E3F7F0; color: #00704F; border-radius: 20px; padding: 8px 14px; font-size: 15px; font-weight: 700">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        Facts-only. No investment advice.
+      </div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px">
+      <div style="font-size: 13px; font-weight: 600; color: #5A6270">Fund house</div>
+      <div role="group" aria-label="Choose fund house" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E4E7EE; border-radius: 14px; padding: 4px">
+        <sc-for list="{{amcs}}" as="amc" hint-placeholder-count="2">
+          <button onClick="{{amc.pick}}" aria-pressed="{{amc.pressed}}" style="min-height: 44px; border-radius: 11px; border: 0; background: {{amc.bg}}; color: {{amc.fg}}; font-size: 15px; font-weight: 700; box-shadow: {{amc.shadow}}; cursor: pointer">{{amc.name}}</button>
+        </sc-for>
+      </div>
+      <div style="font-size: 12px; color: #5A6270">More fund houses coming soon</div>
+    </div>
+
+    <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <div style="font-size: 18px; font-weight: 700">Try asking</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{chips}}" as="chip" hint-placeholder-count="4">
+          <button onClick="{{chip.ask}}" style="min-height: 84px; padding: 12px; border-radius: 16px; border: 0; background: {{chip.bg}}; color: {{chip.fg}}; box-shadow: {{chip.shadow}}; font-size: 14px; font-weight: {{chip.weight}}; line-height: 1.3; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 8px; text-align: left; cursor: pointer">
+            <span>{{chip.q}}</span>
+            <sc-if value="{{chip.featured}}" hint-placeholder-val="{{ false }}">
+              <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; opacity: 0.9">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+                Statements
+              </span>
+            </sc-if>
+            <sc-if value="{{chip.plain}}" hint-placeholder-val="{{ true }}">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="padding: 0 20px; font-size: 18px; font-weight: 700">Browse by topic</div>
+      <div class="noscroll" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px">
+        <sc-for list="{{cats}}" as="cat" hint-placeholder-count="5">
+          <button onClick="{{cat.pick}}" aria-pressed="{{cat.pressed}}" style="flex: none; min-height: 40px; padding: 0 16px; border-radius: 20px; border: {{cat.border}}; background: {{cat.bg}}; color: {{cat.fg}}; font-size: 14px; font-weight: 600; cursor: pointer">{{cat.name}}</button>
+        </sc-for>
+      </div>
+      <div style="margin: 0 20px; background: #FFFFFF; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{faqs}}" as="f" hint-placeholder-count="2">
+          <div style="border-top: {{f.border}}">
+            <button onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; min-height: 56px; padding: 14px 16px; border: 0; background: transparent; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; font-size: 15px; font-weight: 600; color: #14181F; cursor: pointer">
+              <span>{{f.q}}</span>
+              <span style="flex: none; width: 28px; height: 28px; border-radius: 14px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">{{f.sign}}</span>
+            </button>
+            <sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+              <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px">
+                <div style="font-size: 15px; line-height: 1.5; color: #3B424D">{{f.a}}</div>
+                <div style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #5A6270">
+                  <a href="{{f.url}}" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 600">{{f.src}}</a>
+                  <span>Last updated from sources: {{updated}}</span>
+                </div>
+                <sc-if value="{{f.fbNone}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px">
+                    <span style="font-size: 13px; color: #5A6270; flex: 1">Did this help?</span>
+                    <button onClick="{{f.yes}}" aria-label="Yes, this helped" style="width: 44px; height: 36px; border-radius: 18px; border: 1px solid #D3D7DD; background: #FFFFFF; color: #00704F; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8a2 2 0 0 1 2 2v4h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 20H7"></path></svg>
+                    </button>
+                    <button onClick="{{f.no}}" aria-label="No, this didn't help" style="width: 44px; height: 36px; border-radius: 18px; border: 1px solid #D3D7DD; background: #FFFFFF; color: #8A3B12; display: flex; align-items: center; justify-content: center; cursor: pointer">
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13V4h3v9zM17 13l-4 8a2 2 0 0 1-2-2v-4H5a2 2 0 0 1-2-2.3l1.4-7A2 2 0 0 1 6.4 4H17"></path></svg>
+                    </button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{f.fbYes}}" hint-placeholder-val="{{ false }}">
+                  <div style="font-size: 13px; color: #00704F; font-weight: 600">Glad that helped!</div>
+                </sc-if>
+                <sc-if value="{{f.fbNo}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #F5F7FB; border-radius: 12px; padding: 8px 8px 8px 12px">
+                    <span style="font-size: 13px; color: #3B424D">No worries. Ask Ro directly?</span>
+                    <button onClick="{{newChat}}" style="min-height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #4353E8; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">Ask Ro</button>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="padding: 0 20px">
+      <button onClick="{{openHistory}}" style="width: 100%; min-height: 64px; padding: 12px 16px; border-radius: 16px; border: 0; background: #FFFFFF; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer">
+        <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #E9ECFE; color: #2F3CB8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg></span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; font-weight: 700; color: #14181F">Chat history</span>
+          <span style="font-size: 13px; color: #5A6270">{{historyLabel}}</span>
+        </span>
+        <svg aria-hidden="true" width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; padding: 12px 16px 20px; box-shadow: 0 -6px 20px rgba(20,24,31,0.08)">
+    <button onClick="{{newChat}}" style="width: 100%; height: 56px; border-radius: 28px; border: 2px solid #4353E8; background: #FFFFFF; box-shadow: 0 4px 14px rgba(67,83,232,0.18); display: flex; align-items: center; gap: 10px; padding: 0 6px 0 16px; cursor: text">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4353E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+      <span style="flex: 1; text-align: left; font-size: 16px; color: #5A6270">Message Ro…</span>
+      <span style="width: 42px; height: 42px; border-radius: 21px; background: #4353E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+      </span>
+    </button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{isChat}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px 16px; background: #FFFFFF; border-bottom: 1px solid #E4E7EE">
+<button onClick="{{backToRo}}" aria-label="Back to Ro" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.55); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); box-shadow: 0 4px 14px rgba(20,24,31,0.12), inset 0 1px 0 rgba(255,255,255,0.9); color: #14181F; display: flex; align-items: center; justify-content: center; padding: 0 2px 0 0; cursor: pointer">
+      <svg aria-hidden="true" width="11" height="19" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"></path></svg>
+    </button>
+    <div style="display: flex; flex-direction: column; flex: 1; min-width: 0; align-items: center; text-align: center; padding-right: 56px">
+      <div style="font-size: 16px; font-weight: 700">{{chatTitle}}</div>
+      <div style="font-size: 12px; color: #00704F; font-weight: 600">Facts-only. No investment advice.</div>
+    </div>
+  </div>
+
+  <div class="noscroll" ref="{{setScroll}}" style="flex: 1; overflow-y: auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{noMsgs}}" hint-placeholder-val="{{ true }}">
+      <div style="margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 24px">
+        <div style="font-size: 20px; font-weight: 800">Ask away</div>
+        <div style="font-size: 15px; line-height: 1.45; color: #5A6270">Ro replies in 3 lines or less, with the official source.</div>
+      </div>
+    </sc-if>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="0">
+      <sc-if value="{{m.isUser}}" hint-placeholder-val="{{ true }}">
+        <div style="align-self: flex-end; max-width: 80%; background: #4353E8; color: #FFFFFF; border-radius: 18px 18px 4px 18px; padding: 10px 14px; font-size: 15px; line-height: 1.4">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.isAnswer}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: flex-start; max-width: 88%; background: #FFFFFF; border-radius: 18px 18px 18px 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 15px; line-height: 1.5">{{m.text}}</div>
+          <div style="display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #5A6270; border-top: 1px solid #EEF0F3; padding-top: 8px">
+            <a href="{{m.url}}" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 600">{{m.src}}</a>
+            <span>Last updated from sources: {{updated}}</span>
+          </div>
+          <sc-if value="{{m.cta}}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{m.openReports}}" style="align-self: flex-start; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1.5px solid #4353E8; background: #FFFFFF; color: #2F3CB8; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"></path><path d="M10 14L21 3"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>
+              Open Reports
+            </button>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{m.isRefusal}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: flex-start; max-width: 88%; background: #FFF4E0; border-radius: 18px 18px 18px 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 15px; line-height: 1.5">{{m.text}}</div>
+          <a href="{{m.url}}" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 600; color: #7A4300">{{m.src}}</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{m.isNote}}" hint-placeholder-val="{{ false }}">
+        <div style="align-self: flex-start; max-width: 88%; background: #E9ECFE; border-radius: 18px 18px 18px 4px; padding: 12px 14px; font-size: 15px; line-height: 1.5; color: #1F2A8F">{{m.text}}</div>
+      </sc-if>
+    </sc-for>
+  </div>
+
+  <div style="background: #FFFFFF; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -6px 20px rgba(20,24,31,0.08)">
+    <div style="display: flex; align-items: center; gap: 8px; height: 56px; border-radius: 28px; border: 2px solid #4353E8; background: #FFFFFF; box-shadow: 0 4px 14px rgba(67,83,232,0.18); padding: 0 6px 0 18px; box-sizing: border-box">
+      <label for="ro-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message Ro</label>
+      <input id="ro-q" ref="{{setInput}}" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" placeholder="Message Ro…" autocomplete="off" style="flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font-size: 16px; color: #14181F; outline: none; font-family: inherit">
+      <button onClick="{{send}}" aria-label="Send" style="flex: none; width: 42px; height: 42px; border-radius: 21px; border: 0; background: #4353E8; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+      </button>
+    </div>
+    <div style="font-size: 11px; color: #5A6270; text-align: center">Never share your PAN, Aadhaar, OTP or account details here.</div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHistory}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; padding: 14px 16px 10px 16px; background: #FFFFFF; border-bottom: 1px solid #E4E7EE">
+    <button onClick="{{backToRo}}" aria-label="Back to Ro" style="flex: none; width: 44px; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.55); backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%); box-shadow: 0 4px 14px rgba(20,24,31,0.12), inset 0 1px 0 rgba(255,255,255,0.9); color: #14181F; display: flex; align-items: center; justify-content: center; padding: 0 2px 0 0; cursor: pointer">
+      <svg aria-hidden="true" width="11" height="19" viewBox="0 0 13 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L2 11l9 9"></path></svg>
+    </button>
+    <div style="flex: 1; text-align: center; font-size: 16px; font-weight: 700; padding-right: 56px">Chat history</div>
+  </div>
+  <div class="noscroll" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{noChats}}" hint-placeholder-val="{{ true }}">
+      <div style="margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 24px">
+        <div style="font-size: 20px; font-weight: 800">No chats yet</div>
+        <div style="font-size: 15px; line-height: 1.45; color: #5A6270">Every question you ask from Ro's home starts a new chat. They'll show up here.</div>
+      </div>
+    </sc-if>
+    <sc-for list="{{chatList}}" as="c" hint-placeholder-count="2">
+      <button onClick="{{c.open}}" style="width: 100%; min-height: 72px; padding: 14px 16px; border-radius: 16px; border: 0; background: #FFFFFF; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer">
+        <span style="flex: none; width: 40px; height: 40px; border-radius: 20px; background: #E3F7F0; color: #00704F; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">Ro</span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 15px; font-weight: 700; color: #14181F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.title}}</span>
+          <span style="font-size: 13px; color: #5A6270">{{c.meta}}</span>
+        </span>
+        <svg aria-hidden="true" width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="#9AA0AA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l7 7-7 7"></path></svg>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+</div>
+</template>
+<script>
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    const prev = this.state;
+    this.state = Object.assign({}, prev, typeof patch === 'function' ? patch(prev) : patch);
+    render();
+    if (this.componentDidUpdate) this.componentDidUpdate(this.props, prev);
+  }
+}
+const TPL = document.getElementById('tpl').content;
+const ROOT = document.getElementById('app');
+const EVT = { onclick: 'click', onchange: 'input', onkeydown: 'keydown', oninput: 'input' };
+function get(scope, path) {
+  return path.trim().split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
+}
+function interp(s, scope) {
+  return s.replace(/\{\{([^}]*)\}\}/g, (_, p) => { const v = get(scope, p); return v == null ? '' : String(v); });
+}
+function only(s) { const m = s.match(/^\s*\{\{([^}]*)\}\}\s*$/); return m ? m[1] : null; }
+function renderNode(node, scope, out) {
+  if (node.nodeType === 3) { out.push(document.createTextNode(interp(node.nodeValue, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') {
+    if (get(scope, only(node.getAttribute('value')))) node.childNodes.forEach((c) => renderNode(c, scope, out));
+    return;
+  }
+  if (tag === 'sc-for') {
+    const list = get(scope, only(node.getAttribute('list'))) || [];
+    const as = node.getAttribute('as');
+    list.forEach((item) => { const s = Object.create(scope); s[as] = item; node.childNodes.forEach((c) => renderNode(c, s, out)); });
+    return;
+  }
+  const el = node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml'
+    ? document.createElementNS(node.namespaceURI, node.tagName) : document.createElement(tag);
+  let ref = null;
+  for (const at of node.attributes) {
+    const name = at.name, val = at.value;
+    if (name.startsWith('hint-')) continue;
+    const ev = EVT[name.toLowerCase()];
+    if (ev) { const fn = get(scope, only(val)); if (typeof fn === 'function') el.addEventListener(ev, fn); continue; }
+    if (name === 'ref') { ref = get(scope, only(val)); continue; }
+    const v = interp(val, scope);
+    if (name === 'value' && 'value' in el) { el.value = v; el.setAttribute('value', v); continue; }
+    el.setAttribute(name, v);
+  }
+  const kids = [];
+  node.childNodes.forEach((c) => renderNode(c, scope, kids));
+  kids.forEach((k) => el.appendChild(k));
+  if (typeof ref === 'function') ref(el);
+  out.push(el);
+}
+let COMP = null;
+function render() {
+  if (!COMP) return;
+  const focused = document.activeElement && document.activeElement.id ? document.activeElement.id : null;
+  const sel = focused && document.activeElement.selectionStart != null ? [document.activeElement.selectionStart, document.activeElement.selectionEnd] : null;
+  const scrolls = Array.from(ROOT.querySelectorAll('.noscroll')).map((e) => e.scrollTop);
+  const vals = COMP.renderVals();
+  const out = [];
+  TPL.childNodes.forEach((c) => renderNode(c, vals, out));
+  ROOT.replaceChildren(...out);
+  Array.from(ROOT.querySelectorAll('.noscroll')).forEach((e, i) => { if (scrolls[i] != null) e.scrollTop = scrolls[i]; });
+  if (focused) { const f = document.getElementById(focused); if (f) { f.focus({ preventScroll: true }); if (sel && f.setSelectionRange) f.setSelectionRange(sel[0], sel[1]); } }
+}
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', coach: true, amc: 'nippon', cat: 'basics', open: null, fb: {}, chats: [], active: null, draft: '' };
+    this.scrollEl = null;
+    this.inputEl = null;
+  }
+  componentDidUpdate(prevProps, prevState) {
+    if (!prevState) return;
+    if (prevState.screen !== 'chat' && this.state.screen === 'chat' && this.inputEl) {
+      setTimeout(() => this.inputEl && this.inputEl.focus({ preventScroll: true }), 30);
+    }
+    if ((this.count(prevState) !== this.count(this.state) || prevState.active !== this.state.active || prevState.screen !== this.state.screen) && this.scrollEl) {
+      this.scrollEl.scrollTop = this.scrollEl.scrollHeight;
+    }
+  }
+  count(st) {
+    const c = st.chats.find((x) => x.id === st.active);
+    return c ? c.msgs.length : 0;
+  }
+  src() {
+    return {
+      N_LARGE: { src: 'Nippon India MF · Large Cap Fund', url: 'https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Large-Cap-Fund.aspx' },
+      N_FLEXI: { src: 'Nippon India MF · Flexi Cap Fund', url: 'https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Flexi-Cap-Fund.aspx' },
+      N_GOLD: { src: 'Nippon India MF · Gold BeES product note', url: 'https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-ETF-Gold-BeES-Sep-2026.pdf' },
+      N_RET: { src: 'Nippon India MF · Retirement Fund', url: 'https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Retirement-Fund-Wealth-Creation-Scheme.aspx' },
+      N_LIQ: { src: 'Nippon India MF · Liquid Fund', url: 'https://mf.nipponindiaim.com/FundsAndPerformance/Pages/NipponIndia-Liquid-Fund.aspx' },
+      N_LIQ_PN: { src: 'Nippon India MF · Liquid Fund product note', url: 'https://mf.nipponindiaim.com/FundsAndPerformance/ProductNotes/NipponIndia-Liquid-Fund-Aug-2026.pdf' },
+      H_LARGE: { src: 'HDFC MF · Large Cap Fund', url: 'https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/regular' },
+      H_FLEXI: { src: 'HDFC MF · Flexi Cap Fund facts', url: 'https://files.hdfcfund.com/s3fs-public/Others/2026-07/Fund%20Facts%20-%20HDFC%20Flexi%20Cap%20Fund_July%2026.pdf' },
+      H_GOLD: { src: 'HDFC MF · Gold ETF facts', url: 'https://files.hdfcfund.com/s3fs-public/Others/2026-08/Fund%20Facts%20-%20HDFC%20NIFTY%20Gold%20ETF_Aug%2026.pdf' },
+      H_RET: { src: 'HDFC MF · Retirement Savings Fund facts', url: 'https://files.hdfcfund.com/s3fs-public/Others/2026-06/Fund%20Facts%20-%20HDFC%20Retirement%20Savings%20Fund_June%2026.pdf' },
+      H_LIQ: { src: 'HDFC MF · Liquid Fund facts', url: 'https://files.hdfcfund.com/s3fs-public/Others/2026-07/Fund%20Facts%20-%20HDFC%20Liquid%20Fund%20-%20July%202026%20%5Ba%5D.pdf' },
+      STMT: { src: 'Nippon India MF · Types of statements', url: 'https://mf.nipponindiaim.com/investoreducation/types-of-mutual-fund-statements' },
+      AMFI_ER: { src: 'AMFI · Expense ratio', url: 'https://amfiindia.com/investor-corner/knowledge-center/Expense-Ratio.html' },
+      AMFI_GUIDE: { src: 'AMFI · Understanding Mutual Funds guide', url: 'https://www.amfiindia.com/uploads/AMFI_Understanding_Mutual_Funds_IAP_Booklet_Final_Website_version_860a5b77aa.pdf' },
+      SEBI_RISK: { src: 'SEBI · Riskometer circular', url: 'https://www.sebi.gov.in/legal/circulars/oct-2020/circular-on-product-labeling-in-mutual-fund-schemes-risk-o-meter_47796.html' }
+    };
+  }
+  qa() {
+    const liqLoad = 'Exit load starts at 0.0070% if you redeem on day 1 and steps down daily to 0.0045% on day 6. From day 7 it’s nil.';
+    return [
+      { id: 'b-er', amc: 'all', cat: 'basics', keys: [['expense', 'ter']], q: 'What’s an expense ratio?', a: 'It’s the yearly cost of running a fund, charged as a % of its assets. It covers things like management, admin and marketing, and it’s already reflected in the NAV.', s: 'AMFI_ER' },
+      { id: 'b-risk', amc: 'all', cat: 'basics', keys: [['riskometer', 'risk-o-meter', 'risk level']], q: 'What does the riskometer show?', a: 'How risky a scheme is, on a 6-step scale from Low to Very High. SEBI requires it, and funds review it every month.', s: 'SEBI_RISK' },
+      { id: 'b-cg', amc: 'all', cat: 'basics', keys: [['capital gain', 'statement', 'cas']], q: 'How do I download my statement?', a: 'Request a Consolidated Account Statement (CAS) under Investor Services on the CAMS or KFintech website. It covers your funds across fund houses and lands in your email as a PDF, with the gain on each redemption.', s: 'STMT' },
+
+      { id: 'n-large-1', amc: 'nippon', cat: 'large', keys: [['large'], ['benchmark', 'risk']], q: 'Benchmark and risk level?', a: 'Nippon India Large Cap Fund tracks the BSE 100 TRI as its benchmark. Its riskometer reads Very High.', s: 'N_LARGE' },
+      { id: 'n-large-2', amc: 'nippon', cat: 'large', keys: [['large'], ['minimum', 'min ', 'exit']], q: 'Minimum investment and exit load?', a: 'You can start Nippon India Large Cap Fund with ₹100. Exit load is 1% if you redeem within 7 days of allotment, and nil after that.', s: 'N_LARGE' },
+      { id: 'n-flexi-1', amc: 'nippon', cat: 'flexi', keys: [['flexi'], ['exit']], q: 'Exit load on Flexi Cap Fund?', a: 'Nippon India Flexi Cap Fund charges 1% if you redeem within 12 months of allotment. Up to 10% of your units are free of exit load in that time, and after 12 months it’s nil.', s: 'N_FLEXI' },
+      { id: 'n-flexi-2', amc: 'nippon', cat: 'flexi', keys: [['flexi'], ['benchmark', 'risk', 'minimum', 'min ']], q: 'Benchmark and minimum investment?', a: 'Nippon India Flexi Cap Fund tracks the Nifty 500 TRI, and its riskometer reads Very High. You can start with ₹500.', s: 'N_FLEXI' },
+      { id: 'n-gold-1', amc: 'nippon', cat: 'gold', keys: [['gold'], ['buy', 'how', 'minimum', 'min ', 'symbol']], q: 'How do I buy Gold BeES?', a: 'It’s an ETF, so you buy it through a stock broker on NSE under the symbol GOLDBEES. You need a demat account, and you can start with 1 unit.', s: 'N_GOLD' },
+      { id: 'n-gold-2', amc: 'nippon', cat: 'gold', keys: [['gold'], ['exit', 'benchmark']], q: 'Exit load and benchmark?', a: 'There’s no exit load on Nippon India ETF Gold BeES. Its benchmark is the domestic price of gold.', s: 'N_GOLD' },
+      { id: 'n-ret-1', amc: 'nippon', cat: 'ret', keys: [['retire'], ['lock']], q: 'Lock-in on the Retirement Fund?', a: 'Nippon India Retirement Fund – Wealth Creation Scheme locks in for 5 years from allotment, or till retirement age, whichever comes first.', s: 'N_RET' },
+      { id: 'n-ret-2', amc: 'nippon', cat: 'ret', keys: [['retire'], ['minimum', 'min ', 'exit', 'benchmark']], q: 'Minimum investment and exit load?', a: 'You can start with ₹500 (then in multiples of ₹500). Exit load is nil, and the benchmark is the BSE 500 TRI.', s: 'N_RET' },
+      { id: 'n-liq-1', amc: 'nippon', cat: 'debt', keys: [['liquid', 'debt'], ['exit']], q: 'Exit load on the Liquid Fund?', a: 'For Nippon India Liquid Fund: ' + liqLoad, s: 'N_LIQ_PN' },
+      { id: 'n-liq-2', amc: 'nippon', cat: 'debt', keys: [['liquid', 'debt'], ['minimum', 'min ', 'risk']], q: 'Minimum investment and risk level?', a: 'You can start Nippon India Liquid Fund with ₹1,000. Its riskometer reads Moderate.', s: 'N_LIQ' },
+
+      { id: 'h-large-1', amc: 'hdfc', cat: 'large', keys: [['large'], ['benchmark', 'risk']], q: 'Benchmark and risk level?', a: 'HDFC Large Cap Fund tracks the NIFTY 100 TRI as its benchmark. Its riskometer reads Very High.', s: 'H_LARGE' },
+      { id: 'h-large-2', amc: 'hdfc', cat: 'large', keys: [['large'], ['minimum', 'min ', 'sip', 'exit']], q: 'Minimum SIP and exit load?', a: 'You can start an SIP in HDFC Large Cap Fund with ₹100. Exit load is 1% if you redeem within 1 year of allotment, and nil after that.', s: 'H_LARGE' },
+      { id: 'h-flexi-1', amc: 'hdfc', cat: 'flexi', keys: [['flexi'], ['exit']], q: 'Exit load on Flexi Cap Fund?', a: 'HDFC Flexi Cap Fund charges 1% if you redeem within 1 year of allotment. After 1 year there’s no exit load.', s: 'H_FLEXI' },
+      { id: 'h-flexi-2', amc: 'hdfc', cat: 'flexi', keys: [['flexi'], ['benchmark']], q: 'What’s its benchmark?', a: 'HDFC Flexi Cap Fund is benchmarked to the NIFTY 500 TRI.', s: 'H_FLEXI' },
+      { id: 'h-gold-1', amc: 'hdfc', cat: 'gold', keys: [['gold'], ['buy', 'how', 'symbol']], q: 'How do I buy HDFC Gold ETF?', a: 'It’s an ETF, so you buy it through a stock broker on the exchange. Look for NSE: HDFCGOLD or BSE: 533230.', s: 'H_GOLD' },
+      { id: 'h-gold-2', amc: 'hdfc', cat: 'gold', keys: [['gold'], ['exit', 'benchmark']], q: 'Exit load and benchmark?', a: 'Exit load is not applicable when you trade HDFC Gold ETF on the exchange. Its benchmark is the domestic price of physical gold.', s: 'H_GOLD' },
+      { id: 'h-ret-1', amc: 'hdfc', cat: 'ret', keys: [['retire'], ['lock']], q: 'Lock-in on the Retirement Fund?', a: 'HDFC Retirement Savings Fund – Equity Plan locks in for 5 years, or till retirement age, whichever comes first.', s: 'H_RET' },
+      { id: 'h-ret-2', amc: 'hdfc', cat: 'ret', keys: [['retire'], ['exit', 'benchmark']], q: 'Exit load and benchmark?', a: 'For investments made since 2 June 2018, there’s no exit load after the lock-in. The Equity Plan’s benchmark is the NIFTY 500 TRI.', s: 'H_RET' },
+      { id: 'h-liq-1', amc: 'hdfc', cat: 'debt', keys: [['liquid', 'debt'], ['exit']], q: 'Exit load on the Liquid Fund?', a: 'For HDFC Liquid Fund: ' + liqLoad, s: 'H_LIQ' },
+      { id: 'h-liq-2', amc: 'hdfc', cat: 'debt', keys: [['liquid', 'debt'], ['benchmark', 'risk']], q: 'What’s its benchmark?', a: 'HDFC Liquid Fund is benchmarked to the CRISIL Liquid Debt A-I Index.', s: 'H_LIQ' }
+    ];
+  }
+  reply(text) {
+    const t = ' ' + text.toLowerCase() + ' ';
+    const S = this.src();
+    if (/[a-z]{5}[0-9]{4}[a-z]/i.test(text) || /\d{10,}/.test(text.replace(/[\s-]/g, '')) || /@/.test(text) || /\botp\b/i.test(text) || /aadha?a?r|\bpan\b/i.test(text)) {
+      return [
+        { kind: 'user', text: 'Message hidden (personal info)' },
+        { kind: 'note', text: 'Whoa, that looks like personal info. Ro never needs your PAN, Aadhaar, OTP or account details, so try again without them.' }
+      ];
+    }
+    if (/\b(return|returns|performance|cagr|grow|growth)\b/.test(t)) {
+      return [{ kind: 'user', text: text }, { kind: 'refusal', text: 'Ro doesn’t crunch or compare returns. The official factsheet has the real numbers.', src: 'Official scheme factsheet', url: this.state.amc === 'hdfc' ? S.H_FLEXI.url : S.N_FLEXI.url }];
+    }
+    if (/\b(should i|which fund|which is better|better|vs|versus|best|recommend|suggest|buy or sell|sell|hold|worth|good investment|is it good|invest in)\b/.test(t) && !/how (can|do) i (buy|invest)/.test(t)) {
+      return [{ kind: 'user', text: text }, { kind: 'refusal', text: 'That’s your call to make, so Ro won’t say buy, sell, hold or which is better. Want to learn how to compare funds yourself? AMFI’s guide is a solid start.', src: S.AMFI_GUIDE.src, url: S.AMFI_GUIDE.url }];
+    }
+    const amc = /hdfc/.test(t) ? 'hdfc' : (/nippon/.test(t) ? 'nippon' : this.state.amc);
+    const pool = this.qa().filter((x) => x.amc === 'all' || x.amc === amc);
+    const hit = pool.find((x) => x.keys.every((g) => g.some((k) => t.indexOf(k) !== -1)));
+    if (hit) return [{ kind: 'user', text: text }, { kind: 'answer', text: hit.a, src: S[hit.s].src, url: S[hit.s].url, cta: hit.id === 'b-cg' }];
+    return [{ kind: 'user', text: text }, { kind: 'note', text: 'Ro doesn’t know that one yet. In this demo, try the questions on Ro’s home screen.' }];
+  }
+  stamp() {
+    const d = new Date();
+    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  }
+  isPii(text) {
+    return /[a-z]{5}[0-9]{4}[a-z]/i.test(text) || /\d{10,}/.test(text.replace(/[\s-]/g, '')) || /\S+@\S+/.test(text) || /\botp\b/i.test(text) || /aadha?a?r|\bpan\b/i.test(text);
+  }
+  firstMsgs(q) {
+    if (this.isPii(q)) {
+      return [
+        { kind: 'user', text: 'Message hidden (personal info)' },
+        { kind: 'note', text: 'Whoa, that looks like personal info. Ro never needs your PAN, Aadhaar, OTP or account details, so try again without them.' }
+      ];
+    }
+    return [{ kind: 'user', text: q }, { kind: 'typing', text: 'Ro is checking official sources…' }];
+  }
+  async fetchReply(chatId, q) {
+    let m;
+    try {
+      const r = await fetch('api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q, amc: this.state.amc }) });
+      m = await r.json();
+    } catch (e) {
+      m = { kind: 'note', text: 'Ro couldn’t reach its brain just now. Please try again in a moment.' };
+    }
+    const chats = this.state.chats.map((c) => {
+      if (c.id !== chatId) return c;
+      const msgs = c.msgs.slice();
+      const i = msgs.map((x) => x.kind).lastIndexOf('typing');
+      if (i !== -1) msgs[i] = m; else msgs.push(m);
+      return Object.assign({}, c, { msgs: msgs });
+    });
+    this.setState({ chats: chats });
+  }
+  startChat(text) {
+    const q = (text || '').trim();
+    if (!q) return;
+    const id = 'c' + Date.now();
+    const msgs = this.firstMsgs(q);
+    const chat = { id: id, title: msgs[0].text !== q ? 'Personal info blocked' : q, time: this.stamp(), msgs: msgs };
+    this.setState({ screen: 'chat', chats: [chat].concat(this.state.chats), active: id, draft: '' });
+    if (msgs[1].kind === 'typing') this.fetchReply(id, q);
+  }
+  addNote(text) {
+    const st = this.state;
+    const chats = st.chats.map((c) => c.id === st.active ? Object.assign({}, c, { msgs: c.msgs.concat([{ kind: 'note', text: text }]) }) : c);
+    this.setState({ chats: chats });
+  }
+  ask(text) {
+    const q = (text || '').trim();
+    if (!q) return;
+    const st = this.state;
+    if (!st.active) { this.startChat(q); return; }
+    const msgs = this.firstMsgs(q);
+    const id = st.active;
+    const chats = st.chats.map((c) => c.id === id ? Object.assign({}, c, { msgs: c.msgs.concat(msgs), time: this.stamp() }) : c);
+    this.setState({ chats: chats, draft: '' });
+    if (msgs[1].kind === 'typing') this.fetchReply(id, q);
+  }
+  renderVals() {
+    const S = this.src();
+    const st = this.state;
+    const all = this.qa();
+    const amcName = st.amc === 'hdfc' ? 'HDFC' : 'Nippon India';
+    const chipStyle = [
+      { bg: '#4353E8', fg: '#FFFFFF', featured: true },
+      { bg: '#E3F7F0', fg: '#00704F' },
+      { bg: '#E3F7F0', fg: '#00704F' },
+      { bg: '#E9ECFE', fg: '#2F3CB8' }
+    ];
+    const chipDefs = [
+      { label: 'How do I download my statement?', ask: 'How do I download my statement?' },
+      { label: amcName + ' Flexi Cap exit load?', ask: 'What is the exit load of ' + amcName + ' Flexi Cap Fund?' },
+      { label: amcName + ' Retirement Fund lock-in?', ask: 'What is the lock-in of ' + amcName + ' Retirement Fund?' },
+      { label: 'What’s an expense ratio?', ask: 'What is an expense ratio?' }
+    ];
+    const chips = chipDefs.map((c, i) => ({ q: c.label, bg: chipStyle[i].bg, fg: chipStyle[i].fg, featured: !!chipStyle[i].featured, plain: !chipStyle[i].featured, weight: chipStyle[i].featured ? 700 : 600, shadow: chipStyle[i].featured ? '0 6px 16px rgba(67,83,232,0.3)' : 'none', ask: () => this.startChat(c.ask) }));
+    const amcs = [{ id: 'nippon', name: 'Nippon India' }, { id: 'hdfc', name: 'HDFC' }].map((a) => {
+      const on = st.amc === a.id;
+      return {
+        name: a.name, pressed: on ? 'true' : 'false',
+        bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#2F3CB8' : '#5A6270',
+        shadow: on ? '0 1px 4px rgba(20,24,31,0.12)' : 'none',
+        pick: () => this.setState({ amc: a.id, open: null })
+      };
+    });
+    const catList = [
+      { id: 'basics', name: 'MF basics' },
+      { id: 'large', name: 'Large Cap' },
+      { id: 'flexi', name: 'Flexi Cap' },
+      { id: 'gold', name: 'Gold ETF' },
+      { id: 'ret', name: 'Retirement' },
+      { id: 'debt', name: 'Debt (Liquid)' }
+    ];
+    const cats = catList.map((c) => {
+      const on = st.cat === c.id;
+      return {
+        name: c.name, pressed: on ? 'true' : 'false',
+        bg: on ? '#4353E8' : '#FFFFFF', fg: on ? '#FFFFFF' : '#3B424D', border: on ? '1px solid #4353E8' : '1px solid #D3D7DD',
+        pick: () => this.setState({ cat: c.id, open: null })
+      };
+    });
+    const faqs = all.filter((x) => x.cat === st.cat && (x.amc === 'all' || x.amc === st.amc)).map((x, i) => {
+      const fb = st.fb[x.id];
+      const isOpen = st.open === x.id;
+      return {
+        q: x.q, a: x.a, src: S[x.s].src, url: S[x.s].url,
+        open: isOpen, expanded: isOpen ? 'true' : 'false', sign: isOpen ? '−' : '+',
+        border: i === 0 ? '0' : '1px solid #EEF0F3',
+        fbNone: !fb, fbYes: fb === 'yes', fbNo: fb === 'no',
+        toggle: () => this.setState({ open: isOpen ? null : x.id }),
+        yes: () => this.setState({ fb: Object.assign({}, st.fb, { [x.id]: 'yes' }) }),
+        no: () => this.setState({ fb: Object.assign({}, st.fb, { [x.id]: 'no' }) })
+      };
+    });
+    const activeChat = st.chats.find((c) => c.id === st.active);
+    const msgs = (activeChat ? activeChat.msgs : []).map((m) => ({
+      text: m.text, src: m.src || '', url: m.url || '#',
+      isUser: m.kind === 'user', isAnswer: m.kind === 'answer', isRefusal: m.kind === 'refusal', isNote: m.kind === 'note' || m.kind === 'typing',
+      cta: !!m.cta,
+      openReports: () => this.addNote('Demo only: in the real app, this would open Reports \u203a Statements, where you can download your capital gains statement.')
+    }));
+    return {
+      isHost: ['home', 'sips', 'explore', 'portfolio', 'profile', 'notifs'].indexOf(st.screen) !== -1,
+      isHome: st.screen === 'home',
+      isSips: st.screen === 'sips',
+      isExplore: st.screen === 'explore',
+      isPortfolio: st.screen === 'portfolio',
+      isProfile: st.screen === 'profile',
+      isNotifs: st.screen === 'notifs',
+      showTabBar: ['home', 'explore', 'portfolio', 'profile'].indexOf(st.screen) !== -1,
+      nav: {
+        homeColor: st.screen === 'home' ? '#4353E8' : '#7A818C',
+        exploreColor: st.screen === 'explore' ? '#4353E8' : '#7A818C',
+        portfolioColor: st.screen === 'portfolio' ? '#4353E8' : '#7A818C',
+        profileColor: st.screen === 'profile' ? '#4353E8' : '#7A818C'
+      },
+      goHostHome: () => this.setState({ screen: 'home' }),
+      goSips: () => this.setState({ screen: 'sips' }),
+      goExplore: () => this.setState({ screen: 'explore' }),
+      goPortfolio: () => this.setState({ screen: 'portfolio' }),
+      goProfile: () => this.setState({ screen: 'profile' }),
+      goNotifs: () => this.setState({ screen: 'notifs', coach: false }),
+      isRo: st.screen === 'ro',
+      isChat: st.screen === 'chat',
+      isHistory: st.screen === 'history',
+      openHistory: () => this.setState({ screen: 'history' }),
+      newChat: () => this.setState({ screen: 'chat', active: null, draft: '' }),
+      chatTitle: activeChat ? 'Chat with Ro' : 'New chat',
+      historyLabel: st.chats.length === 0 ? 'Your past chats will show up here' : (st.chats.length === 1 ? '1 past chat' : st.chats.length + ' past chats'),
+      noChats: st.chats.length === 0,
+      chatList: st.chats.map((c) => {
+        const n = c.msgs.filter((m) => m.kind === 'user').length;
+        return { title: c.title, meta: (n === 1 ? '1 question' : n + ' questions') + ' \u00b7 ' + c.time, open: () => this.setState({ screen: 'chat', active: c.id }) };
+      }),
+      showCoach: st.coach,
+      dismissCoach: () => this.setState({ coach: false }),
+      openRo: () => this.setState({ screen: 'ro', coach: false, from: this.state.screen }),
+      goHome: () => this.setState({ screen: this.state.from || 'home' }),
+      backToRo: () => this.setState({ screen: 'ro' }),
+      amcs: amcs,
+      chips: chips,
+      cats: cats,
+      faqs: faqs,
+      msgs: msgs,
+      noMsgs: msgs.length === 0,
+      updated: '9 Dec 2026',
+      draft: st.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.ask(this.state.draft); } },
+      send: () => this.ask(this.state.draft),
+      setScroll: (el) => { this.scrollEl = el; },
+      setInput: (el) => { this.inputEl = el; }
+    };
+  }
+}
+
+
+COMP = new Component({});
+render();
+if (COMP.componentDidMount) COMP.componentDidMount();
+
+</script>
+</body>
+</html>

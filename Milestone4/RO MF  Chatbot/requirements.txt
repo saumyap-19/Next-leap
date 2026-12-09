@@ -1,4 +1,5 @@
-streamlit
+fastapi
+uvicorn
 google-genai
 pypdf
 beautifulsoup4
