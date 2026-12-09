@@ -15,7 +15,7 @@ _base_generate = type(client.models).generate_content
 MODELS_TO_TRY = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash']
 def _generate_with_fallback(*a, **k):
     last = None
-    for _ in range(3):
+    for _ in range(1):  # live app: one quick pass, no long waits
         for m in MODELS_TO_TRY:
             k['model'] = m
             try:
@@ -25,7 +25,6 @@ def _generate_with_fallback(*a, **k):
                     print(f'  {m} busy, trying next...'); last = e
                 else:
                     raise
-        print('  all busy, waiting 30s...'); time.sleep(30)
     raise last
 client.models.generate_content = _generate_with_fallback
 
