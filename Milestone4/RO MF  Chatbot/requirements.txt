@@ -1,0 +1,7 @@
+streamlit
+google-genai
+pypdf
+beautifulsoup4
+scikit-learn
+numpy
+requests
