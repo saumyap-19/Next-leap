@@ -902,7 +902,7 @@ class Component extends DCLogic {
       return [{ kind: 'user', text: text }, { kind: 'refusal', text: 'Ro doesn’t crunch or compare returns. The official factsheet has the real numbers.', src: 'Official scheme factsheet', url: this.state.amc === 'hdfc' ? S.H_FLEXI.url : S.N_FLEXI.url }];
     }
     if (/\b(should i|which fund|which is better|better|vs|versus|best|recommend|suggest|buy or sell|sell|hold|worth|good investment|is it good|invest in)\b/.test(t) && !/how (can|do) i (buy|invest)/.test(t)) {
-      return [{ kind: 'user', text: text }, { kind: 'refusal', text: 'That’s your call to make, so Ro won’t say buy, sell, hold or which is better. Want to learn how to compare funds yourself? AMFI’s guide is a solid start.', src: S.AMFI_GUIDE.src, url: S.AMFI_GUIDE.url }];
+      return [{ kind: 'user', text: text }, { kind: 'refusal', text: 'Ro does not advise on buying, selling or choosing funds. It only shares facts from official sources.', src: S.AMFI_GUIDE.src, url: S.AMFI_GUIDE.url }];
     }
     const amc = /hdfc/.test(t) ? 'hdfc' : (/nippon/.test(t) ? 'nippon' : this.state.amc);
     const pool = this.qa().filter((x) => x.amc === 'all' || x.amc === amc);

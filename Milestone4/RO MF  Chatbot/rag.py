@@ -174,15 +174,15 @@ def is_returns(q):
     return bool(re.search(r'\b(returns?|performance|cagr|how much (will|did) .* (grow|make))\b', q, re.I))
 
 def is_advice(q):
-    if re.search(r'how (can|do) i (buy|invest|start)', q, re.I):
+    if re.search(r'(how (can|do) i|can i|how to) (buy|invest|start)', q, re.I) and not re.search(r'should|better|best|worth', q, re.I):
         return False
-    return bool(re.search(r'\b(should i|which (fund|one|is better)|better|best|recommend|suggest|worth it|'
+    return bool(re.search(r'\b(should i|shoul?d i|shud i|shld i|which (fund|one|is better)|better|best|recommend|suggest|worth it|'
                           r'good (fund|investment)|buy or sell|sell|hold|vs\.?|versus|invest in)\b', q, re.I))
 
 def which_amc(q):
     ql = q.lower()
-    if 'hdfc' in ql: return 'hdfc'
-    if 'nippon' in ql: return 'nippon'
+    if re.search(r'h\s?d\s?f+\s?c|hfdc|hdcf', ql): return 'hdfc'          # hdfc, hdffc, h d f c, hfdc
+    if re.search(r'n+i+p+o*n|nipn|nipp?an|reliance', ql): return 'nippon'  # nipon, nippn, nippan
     return None
 
 def guardrail(q):
