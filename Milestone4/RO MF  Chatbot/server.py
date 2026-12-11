@@ -39,7 +39,7 @@ def note(text):
 # Plain-language -> MF jargon, so retrieval finds the right chunks (e.g. "take my money out" -> exit load)
 SYNONYMS = [
     # plain words + common typos -> the jargon used in the sources
-    (r'take (my )?money out|withdr|redeem|redemption|\bexit|pull out|charge|cutting|\bcut\b|penalty|\bl[oa]+d\b', 'exit load'),
+    (r'take (my |it )?(money )?(out|back)|taking (it|money) (out|back)|withdr|redeem|redemption|\bexit|pull out|charge|cutting|\bcut\b|deduct|\blose\b|penalty|\bl[oa]+d\b|leave .* early', 'exit load redemption'),
     (r'\bfees?\b|\bcost\b|\bter\b|exp[ae]n[sc]e?|expens|ratio', 'expense ratio total expense ratio TER'),
     (r'lock|stuck|can.?t withdraw|how long', 'lock-in period'),
     (r'minim|minum|minmum|\bmin\b|smallest|least|start with|how much .*put', 'minimum investment minimum SIP amount'),

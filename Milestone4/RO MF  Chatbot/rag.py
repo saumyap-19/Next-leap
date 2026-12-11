@@ -198,24 +198,60 @@ def guardrail(q):
     return None
 
 
-TOP_K = 6
+TOP_K = 8
+
+# Keyword index (TF-IDF) built at start-up, used together with embeddings ("hybrid search").
+# Embeddings catch meaning; keywords catch exact terms like "exit load" or "Liquid Fund"
+# that sit inside messy factsheet tables.
+from sklearn.feature_extraction.text import TfidfVectorizer as _Tfidf, ENGLISH_STOP_WORDS as _EN
+# Fund and fund-house names appear in almost every chunk, so they are ignored by the keyword search
+# (the AMC + scheme filters in retrieve() already handle them).
+_NAME_WORDS = {'nippon', 'india', 'hdfc', 'mutual', 'fund', 'funds', 'liquid', 'large', 'cap', 'flexi', 'gold',
+               'etf', 'bees', 'retirement', 'savings', 'wealth', 'creation', 'equity', 'plan', 'scheme', 'amc',
+               'mf', 'life', 'asset', 'management', 'limited'}
+_KW_TEXT = [c['text'] for c in CHUNKS]
+KW_VEC = _Tfidf(ngram_range=(1, 2), stop_words=list(_EN | _NAME_WORDS), sublinear_tf=True).fit(_KW_TEXT)
+KW_INDEX = KW_VEC.transform(_KW_TEXT)
+
+def _query_vec(q):
+    # one quick try only: a live user should not wait 60 s for a rate-limit retry
+    res = client.models.embed_content(model=EMBED_MODEL, contents=[q],
+                                      config=types.EmbedContentConfig(task_type='RETRIEVAL_QUERY'))
+    v = np.array(res.embeddings[0].values, dtype='float32')
+    return v / np.linalg.norm(v)
+
+SCHEMES = [(r'larg|lrg|bluechip', 'Large Cap'), (r'fl[ea]xi|flexy', 'Flexi Cap'), (r'liq', 'Liquid'),
+           (r'gold|bees', 'Gold'), (r'retire|retirment|pension', 'Retire')]
+
+def which_scheme(q):
+    for pat, topic in SCHEMES:
+        if re.search(pat, q, re.I):
+            return topic
+    return None
 
 def retrieve(q, amc=None):
+    allowed = [i for i, c in enumerate(CHUNKS) if not amc or c['amc'] in (amc, 'all')]
+    scheme = which_scheme(q)
+    if scheme and re.search(r'sebi|amfi|differen|categor|\bmeans?\b|what is (a|an) ', q, re.I):
+        scheme = None  # concept question: keep SEBI/AMFI documents in the search
+    if scheme:  # a named scheme: search only that scheme's documents (metadata filter)
+        only = [i for i in allowed if scheme in CHUNKS[i]['topic'] and CHUNKS[i]['amc'] != 'all']
+        allowed = only or allowed
+    kw = (KW_INDEX @ KW_VEC.transform([q]).T).toarray().ravel()
+    rankings = [sorted(allowed, key=lambda i: -kw[i])]
     if MODE == 'embeddings':
-        qv = embed([q], 'RETRIEVAL_QUERY')[0]
-        scores = INDEX @ qv
-    else:
-        scores = (INDEX @ TFIDF.transform([q]).T).toarray().ravel()
-    order = np.argsort(-scores)
-    picked = []
-    for i in order:
-        c = CHUNKS[i]
-        if amc and c['amc'] not in (amc, 'all'):
-            continue
-        picked.append({**c, 'score': float(scores[i])})
-        if len(picked) == TOP_K:
-            break
-    return picked
+        try:
+            emb = INDEX @ _query_vec(q)
+            rankings.append(sorted(allowed, key=lambda i: -emb[i]))
+        except Exception as e:  # noqa: BLE001
+            print('query embedding failed, keywords only:', type(e).__name__, str(e)[:120])
+    # Reciprocal Rank Fusion: a chunk ranked high by either method rises to the top
+    fused = {}
+    for ranking in rankings:
+        for r, i in enumerate(ranking[:50]):
+            fused[i] = fused.get(i, 0) + 1 / (60 + r)
+    order = sorted(fused, key=lambda i: -fused[i])[:TOP_K]
+    return [{**CHUNKS[i], 'score': round(fused[i], 4)} for i in order]
 
 
 SYSTEM_PROMPT = '''You are Ro, a facts-only mutual fund assistant inside an investing app.
@@ -225,6 +261,7 @@ Rules:
 3. Name the scheme and fund house in the answer when relevant.
 4. Never give advice, opinions, predictions, or compare/compute returns.
 5. If the CONTEXT does not contain the answer, set found to false.
+6. Questions may have typos, Hinglish or everyday words. Work out the fact they mean (e.g. "taking my money back early" = exit load, "yearly fee" = expense ratio, "smallest amount" = minimum investment/SIP, "money stuck" = lock-in) and answer in English.
 Reply as JSON: {"found": true/false, "answer": "...", "source_id": "<the [id] of the ONE passage you used most>"}'''
 
 def answer(q):
